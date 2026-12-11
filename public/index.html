@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d13">
+<meta name="description" content="블리치 팬덤 통합 익명 랜덤채팅">
+<title>BLEACH AFTER DARK</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<header class="topbar"><a class="brand" href="/"><span class="crest">卍</span><span>BLEACH<br><small>AFTER DARK</small></span></a><span class="topnote">FANDOM CHAT</span></header>
+
+<section id="intro" class="intro">
+  <div class="eyebrow">SOUL SOCIETY CONNECTION</div>
+  <h1>같은 세계를 좋아하는<br><em>사람과 만나세요.</em></h1>
+  <p class="lead">원작 팬 · 드림러 · 커플링 덕후 · 코스어<br>블리치를 좋아한다면 누구든 환영!</p>
+
+  <div class="card">
+    <h2>나의 팬덤 취향</h2>
+    <p class="hint">여러 분야를 선택할 수 있어요. 취향이 겹치는 사람을 우선 연결해요.</p>
+    <div class="field-title">참여 분야 <span>복수 선택</span></div>
+    <div class="interest-grid">
+      <label class="chip"><input type="checkbox" name="interest" value="원작·애니" checked><span>원작·애니</span></label>
+      <label class="chip"><input type="checkbox" name="interest" value="드림"><span>드림러</span></label>
+      <label class="chip"><input type="checkbox" name="interest" value="커플링"><span>커플링</span></label>
+      <label class="chip"><input type="checkbox" name="interest" value="코스프레"><span>코스어</span></label>
+      <label class="chip"><input type="checkbox" name="interest" value="설정·고찰"><span>설정·고찰</span></label>
+    </div>
+    <label class="field">연령대
+      <select id="ageBand"><option value="14-17">14~17세</option><option value="18+">18세 이상</option></select>
+    </label>
+    <label class="field">나의 최애 캐릭터
+      <select id="favorite">
+        <option>상관없음</option><option>쿠로사키 이치고</option><option>쿠치키 루키아</option><option>아바라이 렌지</option><option>쿠치키 뱌쿠야</option><option>아야세가와 유미치카</option><option>마다라메 잇카쿠</option><option>우노하나 레츠</option><option>자라키 켄파치</option><option>아이젠 소스케</option><option>히라코 신지</option><option>우라하라 키스케</option><option>시호인 요루이치</option><option>이시다 우류</option><option>그 외</option>
+      </select>
+    </label>
+    <label class="field">좋아하는 에피소드
+      <select id="arc"><option>상관없음</option><option>소울 소사이어티 편</option><option>아란칼 편</option><option>사신대행 소실 편</option><option>천년혈전 편</option><option>전부 좋아함</option></select>
+    </label>
+    <label class="field">커플링 취향 <span class="optional">선택 사항</span>
+      <select id="ship"><option>상관없음</option><option>BL</option><option>GL</option><option>HL</option><option>논커플링</option><option>드림 위주</option><option>여러 취향</option></select>
+    </label>
+    <label class="field">오늘 이야기하고 싶은 것
+      <select id="talk"><option>상관없음</option><option>최애 영업</option><option>드림썰·드림주</option><option>커플링·관계성</option><option>명장면·명대사</option><option>코스프레·촬영</option><option>세계관·설정 토론</option></select>
+    </label>
+    <div class="safety"><b>안전한 대화를 위해</b><br>실명, 연락처, 주소, 계정 정보 등 개인정보를 공유하지 마세요. 불쾌한 상대는 신고하고 차단할 수 있어요.</div>
+    <label class="consent"><input type="checkbox" id="agree"> 이용 안내를 읽고 동의합니다.</label>
+    <button class="primary" id="start" disabled>랜덤 사신 만나기 <span>↗</span></button>
+  </div>
+  <p class="disclaimer">비공식 팬 제작 프로젝트 · BLEACH 공식 사이트와 무관합니다.</p>
+</section>
+
+<section id="room" class="room hidden">
+  <div class="room-head"><div><div class="eyebrow">PRIVATE COMMUNICATION</div><h2>익명 대화실</h2></div><span id="status">연결 준비 중</span></div>
+  <div id="partner" class="partner">대화 상대의 취향 정보가 표시됩니다.</div>
+  <div id="messages" class="messages"><div class="empty">취향이 맞는 사신을 찾고 있어요...<small>잠시만 기다려 주세요.</small></div></div>
+  <div class="composer"><input id="message" maxlength="500" placeholder="메시지를 입력하세요..." disabled><button id="send" disabled aria-label="전송">↑</button></div>
+  <div class="room-actions"><button id="next">다음 상대</button><button id="report">신고·차단</button><button id="leave">나가기</button></div>
+</section>
+<footer>BLEACH AFTER DARK <span>·</span> FAN TO FAN</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="client.js"></script>
+</body></html>
